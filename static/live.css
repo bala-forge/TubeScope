@@ -1,0 +1,818 @@
+/* Shared workspace and bottom activity drawer */
+:root {
+  --dock-height: 40px;
+  --gutter: clamp(16px, 2vw, 32px);
+}
+main {
+  min-height: 100dvh;
+  padding-bottom: calc(var(--dock-height) + var(--s6));
+  max-width: none;
+}
+main > .heading {
+  min-height: var(--control);
+}
+.draft {
+  max-width: none;
+}
+main .stack {
+  grid-template-columns: minmax(0, 1fr);
+}
+#page > .empty,
+#page > .stack > .empty,
+#page .draft > .empty,
+#page #media > .empty,
+#page #results > .empty {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  min-height: 180px;
+}
+main > .heading h1,
+main #results h2 {
+  overflow-wrap: anywhere;
+}
+#dock {
+  position: fixed;
+  z-index: 16;
+  bottom: 0;
+  left: var(--rail);
+  right: 0;
+  border-top: 1px solid var(--line);
+  background: var(--card);
+  box-shadow: none;
+  padding: 0 var(--gutter);
+}
+#dockToggle {
+  width: 100%;
+  height: var(--dock-height);
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  text-align: left;
+  font-size: 12.5px;
+  color: var(--sub);
+}
+.dockLabel {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 620;
+  color: var(--text);
+  border-right: 1px solid var(--line);
+  padding-right: var(--s3);
+  margin-right: 2px;
+}
+.dockLabel svg {
+  color: var(--red);
+  width: 16px;
+  height: 16px;
+}
+#dockText {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12.5px;
+  flex: 1;
+  color: var(--sub);
+  font-weight: 460;
+}
+.stateDot,
+.autoButton span,
+.fresh:before {
+  display: inline-block;
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #19b57c;
+}
+.working .stateDot {
+  background: var(--red);
+}
+.unavailable .stateDot,
+.fresh.old:before {
+  background: #e59a2b;
+}
+#dockBar {
+  width: clamp(100px, 15vw, 250px);
+  height: 5px;
+  border: none;
+  border-radius: 10px;
+  background: var(--line);
+  appearance: none;
+  overflow: hidden;
+}
+#dockBar::-webkit-progress-bar {
+  background: var(--line);
+}
+#dockBar::-webkit-progress-value {
+  background: var(--red);
+  border-radius: 6px;
+}
+#dockBar::-moz-progress-bar {
+  background: var(--red);
+}
+#dockPercent {
+  font-size: 12px;
+  min-width: 40px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+#dockToggle .dockArrow {
+  transform: rotate(180deg);
+  transition: transform 0.18s;
+}
+#dockToggle[aria-expanded='true'] .dockArrow {
+  transform: rotate(0);
+}
+#dockBody {
+  padding: var(--s2) 0 var(--s3);
+  border-top: 1px solid var(--line);
+}
+#dockLog {
+  background: var(--bg);
+  border-radius: var(--r);
+  padding: 10px var(--s3);
+  height: clamp(80px, 23dvh, 225px);
+  margin: var(--s2) 0 0;
+  line-height: 1.65;
+}
+.log-open main {
+  padding-bottom: calc(var(--dock-height) + clamp(80px, 23dvh, 225px) + 72px);
+}
+#toast {
+  bottom: calc(var(--dock-height) + var(--s3));
+}
+#log .log {
+  margin: 0;
+  background: var(--bg);
+  padding: var(--s3);
+  border-radius: var(--r);
+  line-height: 1.65;
+}
+#page .log {
+  max-height: calc(100dvh - 360px);
+  min-height: 130px;
+}
+aside .selected[href='#live'] svg {
+  stroke-width: 2.35;
+}
+@media (max-height: 760px) {
+  aside a,
+  aside button {
+    min-height: 32px;
+  }
+  aside .group {
+    margin-top: var(--s3);
+  }
+}
+/* Live discovery */
+.autoButton {
+  height: var(--control);
+  padding: 0 var(--s2);
+  font-weight: 540;
+  font-size: 12px;
+  color: var(--sub);
+  gap: 8px;
+}
+.autoButton span {
+  background: var(--muted);
+}
+.autoButton[aria-pressed='true'] span {
+  background: #12b77e;
+  box-shadow: 0 0 0 4px #15ba7c17;
+}
+.fresh {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--sub);
+  font-size: 11px;
+  white-space: nowrap;
+  line-height: 1.4;
+  font-weight: 480;
+}
+.fresh:before {
+  content: '';
+  width: 6px;
+  height: 6px;
+}
+.liveFilter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s3);
+  margin: 0 0 var(--s4);
+}
+#quickFocus {
+  gap: 6px;
+  min-width: 0;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+  padding: 2px 0;
+}
+#quickFocus .chip {
+  height: 30px;
+  min-height: 30px;
+  max-width: 240px;
+  flex: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: block;
+  padding: 0 var(--s3);
+  line-height: 28px;
+  border-radius: var(--r);
+  background: var(--card);
+  border: 1px solid var(--line);
+  font-size: 12.5px;
+}
+#quickFocus .chip.active {
+  background: var(--text);
+  color: var(--card);
+  border-color: var(--text);
+}
+#quickFocus .chip svg {
+  width: 15px;
+  height: 15px;
+  margin-right: 5px;
+  vertical-align: -3px;
+}
+#quickFocus .chip.active svg {
+  color: #ff445d;
+}
+.searchInline {
+  display: flex;
+  align-items: center;
+  position: relative;
+  flex-basis: 215px;
+  min-width: 184px;
+  flex-shrink: 0;
+}
+.searchInline #liveInput {
+  min-height: var(--control);
+  height: var(--control);
+  border-radius: var(--r);
+  font-size: 13px;
+  padding: 0 35px 0 13px;
+}
+.searchInline button {
+  position: absolute;
+  right: 4px;
+  width: 32px;
+  height: 32px;
+  color: var(--sub);
+}
+.searchInline svg {
+  width: 16px;
+  height: 16px;
+}
+.railhead {
+  margin-bottom: var(--s3);
+}
+.liveHead .row,
+.railhead > .row {
+  gap: 8px;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+.railhead h2 {
+  overflow-wrap: anywhere;
+  font-size: 16px;
+}
+.railhead .fresh {
+  margin-left: 5px;
+}
+.railhead .select select {
+  font-size: 12px;
+  min-height: 30px;
+}
+.pager {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+.pager .icon {
+  border: 1px solid var(--line);
+  background: var(--card);
+  width: 30px;
+  height: 30px;
+}
+.pager .icon svg {
+  width: 16px;
+  height: 16px;
+}
+.pager small {
+  text-align: center;
+  min-width: 76px;
+  font-variant-numeric: tabular-nums;
+}
+#videoRail > .empty {
+  min-height: 220px;
+}
+.liveGrid {
+  display: grid;
+  gap: var(--s4);
+  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+}
+.liveVideo .thumb,
+.pickRow .thumb {
+  background: #282c36;
+}
+.thumb .pace {
+  position: absolute;
+  top: var(--s2);
+  left: var(--s2);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: #10141bec;
+  box-shadow: 0 2px 5px #0001;
+  padding: 3px 7px;
+  border-radius: var(--r-sm);
+  font-size: 11px;
+  letter-spacing: 0.05px;
+  font-weight: 630;
+}
+.pace svg {
+  width: 13px;
+  height: 13px;
+  color: #57e3a4;
+  stroke-width: 2.4;
+}
+.duration.onair {
+  background: #ed1536;
+}
+.liveVideo h3 button {
+  text-overflow: ellipsis;
+  line-height: 1.45;
+  font-size: 13.5px;
+}
+.liveVideo .split {
+  gap: 6px;
+  margin-top: var(--s2);
+}
+.liveVideo .split .icon {
+  width: 23px;
+  height: 22px;
+}
+.liveVideo .split .icon:not(.saved) {
+  color: var(--sub);
+}
+.liveVideo .split .icon svg {
+  width: 18px;
+  height: 18px;
+}
+.channelName {
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  margin-top: 3px;
+  color: var(--sub);
+  font-size: 12px;
+}
+.liveVideo .vstats {
+  margin-top: 2px;
+  font-size: 12px;
+}
+.railcaption {
+  font-size: 11.5px;
+  color: var(--sub);
+  margin-top: var(--s2);
+}
+.railcaption .info {
+  height: 24px;
+  width: 22px;
+  vertical-align: middle;
+}
+.railcaption svg {
+  height: 14px;
+  width: 14px;
+}
+.discoveryPair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s4);
+  margin-top: var(--s4);
+}
+.livePanel.panel {
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.liveHead {
+  padding: var(--s3) var(--s4);
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.liveHead .row > svg {
+  color: var(--red);
+}
+#liveWords .liveHead .row > svg {
+  color: var(--violet);
+}
+.liveRows {
+  padding: 0 var(--s4);
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+.liveRows .trendrow {
+  min-height: 50px;
+  gap: 10px;
+}
+.liveRows .trendmain strong {
+  font-size: 13px;
+  text-transform: none;
+}
+#liveTopics .trendmain strong::first-letter {
+  text-transform: uppercase;
+}
+.liveRows .trendmain {
+  gap: 10px;
+}
+.liveRows .photo {
+  width: 36px;
+  height: 32px;
+}
+.liveRows .trendmain small {
+  font-size: 11.5px;
+  margin-top: 1px;
+}
+.liveRows .traffic {
+  font-size: 13px;
+  gap: 6px;
+}
+.liveRows .number {
+  min-width: 14px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.livePanel .boxfoot {
+  margin-top: 0;
+  min-height: 40px;
+  padding: 6px var(--s4);
+}
+.livePanel .boxfoot .text {
+  flex: none;
+}
+.livePanel .source {
+  max-width: 60%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.keyRows .score:before {
+  width: 48px;
+}
+.keyRows .score {
+  min-width: 84px;
+}
+.keyRows .icon:hover,
+.liveRows .icon:hover {
+  color: var(--red);
+}
+.pickControls {
+  margin-bottom: var(--s3);
+}
+.pickNote p {
+  margin: 2px 0 0;
+}
+.pickNote strong {
+  color: var(--text);
+}
+.pickNote .fresh {
+  margin-left: 4px;
+}
+.pickNote .row > svg {
+  color: var(--green);
+}
+.pickHint {
+  margin: -4px 0 var(--s3);
+}
+.pickList.panel {
+  padding: 0 var(--s4);
+}
+.pickRow {
+  display: grid;
+  align-items: center;
+  grid-template-columns: clamp(120px, 11vw, 180px) 1fr max-content;
+  gap: var(--s4);
+  padding: var(--s3) 0;
+}
+.pickRow + .pickRow {
+  border-top: 1px solid var(--line);
+}
+.pickCopy {
+  min-width: 0;
+}
+.pickCopy h3 {
+  margin: 3px 0;
+  overflow-wrap: anywhere;
+}
+.pickCopy h3 button {
+  text-align: left;
+  font-weight: 600;
+  line-height: 1.45;
+}
+.pickCopy p {
+  font-size: 12.5px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.pickCopy small {
+  overflow-wrap: anywhere;
+}
+.pickActions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.pickActions .icon {
+  color: var(--sub);
+}
+.pickList .more {
+  padding: var(--s3) 0;
+  text-align: center;
+  border-top: 1px solid var(--line);
+}
+.pickList .more .text {
+  flex-direction: row;
+}
+@media (min-width: 1650px) {
+  .liveRows .trendrow {
+    min-height: 54px;
+  }
+}
+@media (max-width: 1250px) {
+  .liveRows {
+    padding: 0 var(--s3);
+  }
+  .liveRows .trendrow {
+    gap: 8px;
+  }
+  .liveHead {
+    padding: var(--s3);
+  }
+  .livePanel .boxfoot {
+    padding: 6px var(--s3);
+  }
+  .keyRows .score {
+    min-width: auto;
+  }
+  .keyRows .score:before {
+    width: 38px;
+  }
+  .liveGrid {
+    gap: var(--s3);
+  }
+}
+@media (max-width: 1100px) {
+  #dock {
+    left: 0;
+  }
+}
+@media (max-width: 900px) {
+  .discoveryPair {
+    grid-template-columns: 1fr;
+  }
+  .pickRow {
+    grid-template-columns: 145px 1fr;
+    gap: 8px 15px;
+  }
+  .pickActions {
+    grid-column: 2;
+  }
+  .liveFilter {
+    flex-direction: column-reverse;
+    align-items: stretch;
+    gap: 12px;
+  }
+  .searchInline {
+    flex-basis: auto;
+  }
+  .autoButton {
+    padding: 0 6px;
+  }
+}
+@media (max-width: 690px) {
+  :root {
+    --dock-height: 40px;
+    --gutter: var(--s3);
+  }
+  .liveFilter {
+    margin-bottom: var(--s3);
+  }
+  #dockToggle {
+    gap: 8px;
+    font-size: 12px;
+  }
+  .dockLabel {
+    gap: 6px;
+    padding-right: 10px;
+    margin-right: 2px;
+  }
+  .dockLabel svg {
+    width: 17px;
+  }
+  #dockBar {
+    width: 50px;
+  }
+  #dockPercent {
+    min-width: 25px;
+    font-size: 11px;
+  }
+  #dockText {
+    font-size: 11px;
+  }
+  .dockArrow svg {
+    width: 16px;
+  }
+  .autoButton {
+    font-size: 11px;
+    gap: 5px;
+  }
+  .heading .select select {
+    max-width: 130px;
+  }
+  #quickFocus .chip {
+    padding: 0 10px;
+    font-size: 12px;
+  }
+  .liveGrid {
+    gap: 12px;
+  }
+  .liveVideo h3 button {
+    font-size: 13px;
+  }
+  .liveVideo .split {
+    margin-top: 7px;
+    gap: 4px;
+  }
+  .liveVideo .split .icon {
+    width: 17px;
+  }
+  .liveVideo .vstats,
+  .channelName {
+    font-size: 11px;
+  }
+  .thumb .pace {
+    top: 6px;
+    left: 6px;
+    font-size: 10px;
+    padding: 4px 6px;
+  }
+  .thumb .pace svg {
+    width: 12px;
+    height: 12px;
+  }
+  .railhead {
+    gap: 9px;
+  }
+  .railhead .actions {
+    width: 100%;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .railhead h2 {
+    font-size: 15px;
+  }
+  .railhead .select select {
+    font-size: 11px;
+    min-height: 30px;
+    padding-right: 24px;
+    padding-left: 28px;
+  }
+  .railhead .select svg:first-child {
+    left: 8px;
+  }
+  .pager small {
+    font-size: 11px;
+    min-width: 68px;
+  }
+  .pager .icon {
+    height: 29px;
+    width: 29px;
+  }
+  .railcaption {
+    font-size: 11px;
+  }
+  .livePanel.panel:not(.performance, .trending, .tablewrap) {
+    padding: 0;
+  }
+  .liveRows .trendmain strong,
+  .liveRows .traffic {
+    font-size: 12.5px;
+  }
+  .liveRows .trendrow {
+    gap: 7px;
+  }
+  .liveRows .trendmain {
+    gap: 7px;
+  }
+  .liveRows .photo {
+    width: 35px;
+    height: 33px;
+  }
+  .liveRows .number {
+    min-width: 10px;
+  }
+  .keyRows .icon {
+    width: 24px;
+  }
+  .keyRows .score:before {
+    display: none;
+  }
+  .pickList.panel:not(.performance, .trending, .tablewrap) {
+    padding: 0 var(--s3);
+  }
+  .pickRow {
+    grid-template-columns: 105px 1fr;
+    gap: 8px 11px;
+    align-items: start;
+  }
+  .pickCopy h3 {
+    font-size: 13px;
+  }
+  .pickCopy p {
+    font-size: 12px;
+  }
+  .pickCopy small {
+    font-size: 11px;
+  }
+  .pickCopy .flow {
+    gap: 4px;
+  }
+  .pickActions {
+    grid-column: 1/-1;
+    justify-content: space-between;
+  }
+  .pickHint {
+    margin-top: 0;
+  }
+  .pickCopy .pill {
+    font-size: 10px;
+  }
+  .pickNote .row {
+    align-items: flex-start;
+  }
+}
+@media (max-width: 460px) {
+  .heading:has(#liveLang) .select svg:first-child {
+    display: none;
+  }
+  .heading:has(#liveLang) .select select {
+    padding-left: 9px;
+    padding-right: 21px;
+    max-width: 102px;
+    font-size: 11px;
+  }
+  .heading:has(#liveLang) .select svg:last-child {
+    right: 5px;
+  }
+  .heading:has(#liveLang) .actions {
+    gap: 4px;
+  }
+  .liveHead .fresh {
+    font-size: 10px;
+  }
+  #dockBar {
+    display: none;
+  }
+}
+
+#quickFocus .chip.nicheButton svg {
+  color: var(--violet);
+}
+#quickFocus .chip.nicheButton {
+  color: var(--violet);
+}
+@media (max-width: 1390px) {
+  #quickFocus .chip:nth-child(n + 8):not(.active) {
+    display: none;
+  }
+}
+@media (max-width: 1275px) {
+  #quickFocus .chip:nth-child(n + 7):not(.active) {
+    display: none;
+  }
+}
+@media (max-width: 1180px) {
+  #quickFocus .chip:nth-child(n + 6):not(.active) {
+    display: none;
+  }
+}
+@media (max-width: 900px) {
+  #quickFocus .chip:nth-child(n + 6):not(.active) {
+    display: block;
+  }
+}
+@media (max-width: 690px) {
+  #quickFocus {
+    mask-image: linear-gradient(90deg, black calc(100% - 16px), transparent);
+  }
+}

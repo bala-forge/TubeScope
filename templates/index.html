@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>TubeScope • Creator Studio</title>
+    <link rel="icon" href="/static/mark.svg" />
+    <link rel="stylesheet" href="/static/style.css" />
+    <link rel="stylesheet" href="/static/live.css" />
+    <link rel="stylesheet" href="/static/workspace.css" />
+    <script defer src="/static/engines/velocity.js"></script>
+    <script defer src="/static/engines/reach.js"></script>
+    <script defer src="/static/engines/channels.js"></script>
+    <script defer src="/static/engines/keywords.js"></script>
+    <script defer src="/static/engines/titles.js"></script>
+    <script defer src="/static/app.js"></script>
+    <script defer src="/static/feed-scroll.js"></script>
+    <script>const indiaStates={{ india|tojson }}, feedLanguages={{ scripts|tojson }}, autoChannel={{ auto_channel|tojson }};</script>
+    <script defer src="/static/discover.js"></script>
+    <script defer src="/static/studio.js"></script>
+    <script defer src="/static/ranking.js"></script>
+    <script defer src="/static/live.js"></script>
+    <script defer src="/static/engines/topics.js"></script>
+    <script defer src="/static/recommend.js"></script>
+    <script defer src="/static/autoupload.js"></script>
+    <script defer src="/static/subscribers.js"></script>
+    <script defer src="/static/workspace.js"></script>
+    <link rel="stylesheet" href="/static/reports.css" />
+    <script defer src="/static/demand.js"></script>
+    <script defer src="/static/engines/growth.js"></script>
+    <script defer src="/static/growth.js"></script>
+    <script defer src="/static/shorts.js"></script>
+    <script defer src="/static/sources.js"></script>
+    <script defer src="/static/batch.js"></script>
+    <script defer src="/static/archive.js"></script>
+    <script defer src="/static/monitor.js"></script>
+    {% if roi_enabled %}
+    <link rel="stylesheet" href="/static/roi.css" />
+    <script defer src="/static/roi.js"></script>
+    {% endif %}
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <button class="icon" data-action="menu" aria-label="Toggle navigation" data-icon="menu"></button
+        ><a href="#live"><img src="/static/mark.svg" alt="" />TubeScope</a>
+      </div>
+      <form id="global">
+        <input
+          type="search"
+          aria-label="Search keywords or topics"
+          placeholder="Search keywords or topics"
+          maxlength="150"
+          autocomplete="off"
+          required
+        /><kbd>/</kbd><button aria-label="Search" data-icon="search"></button>
+      </form>
+      <div class="tools">
+        <button
+          class="icon mobile"
+          aria-label="Search keywords"
+          data-action="search"
+          data-icon="search"
+        ></button
+        ><button class="primary create" aria-label="Create" data-action="create"><span data-icon="plus"></span>Create</button
+        ><button class="icon bell" data-action="activity" aria-label="Activity" data-icon="bell"></button
+        ><button class="avatar" data-action="account" aria-label="Profile and settings">B</button>
+      </div>
+    </header>
+    <div id="shade" data-action="menu"></div>
+    <aside aria-label="Studio navigation"></aside>
+    <main id="page"></main>
+    <footer id="dock" aria-label="Transfer activity">
+      <button id="dockToggle" data-action="dock" aria-controls="dockBody" aria-expanded="false">
+        <span class="dockLabel"><span data-icon="activity"></span>Activity</span>
+        <span class="stateDot"></span>
+        <span id="dockText" role="status">Connecting…</span>
+        <progress id="dockBar" value="0" max="100" aria-label="Transfer progress"></progress>
+        <span id="dockPercent">0%</span>
+        <span class="dockArrow" data-icon="chevron-down"></span>
+      </button>
+      <div id="dockBody" hidden>
+        <div class="split"><small>Recent activity</small><a href="#activity" class="text">Full log</a></div>
+        <pre class="log" id="dockLog" tabindex="0"></pre>
+      </div>
+    </footer>
+    <dialog id="modal"></dialog>
+    <div id="toast" role="status" hidden></div>
+  </body>
+</html>

@@ -1,0 +1,300 @@
+#researchBoard:empty { display:none }
+#researchBoard { gap:var(--s4) }
+.demandTitle { min-width:0; max-width:100%; gap:5px }
+.demandTitle h2 { overflow-wrap:anywhere; font-size:17px; letter-spacing:-.3px }
+.demand .tabs button, .keywordRail .tabs button { font-size:12px; min-height:26px; padding:0 10px }
+.demand .tabs, .keywordRail .tabs { gap:2px; background:var(--soft); padding:2px; border-radius:var(--r) }
+.demand .tabs .active, .keywordRail .tabs .active { color:var(--text); background:var(--card); box-shadow:0 1px 4px #0002 }
+.periods { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:6px; margin:var(--s3) 0 var(--s2); }
+.periods button { padding:8px 2px; border-radius:var(--r); border:1px solid var(--line); font-size:13px; color:var(--sub); flex-direction:column; }
+.periods button:hover { color:var(--text); background:var(--soft) }
+.periods button[aria-pressed=true] { border-color:var(--red); background:var(--pink); color:var(--red); font-weight:680 }
+.periods b { font-size:16px; font-variant-numeric:tabular-nums; overflow-wrap:anywhere; max-width:100% }
+.demandNote .text { font-size:12px }
+.demandNote small { overflow-wrap:anywhere }
+#interest { margin-top:var(--s3); padding-top:var(--s3); border-top:1px solid var(--line) }
+#interest .empty, #keywordVideos .empty { padding:var(--s4) 0 }
+#interest .btn { height:30px; font-size:12px }
+#interest h3 small { margin-left:5px; font-weight:500 }
+.series { height:112px; margin:var(--s3) 4px var(--s2); color:var(--red); position:relative; cursor:crosshair }
+.series svg { display:block; width:100%; height:100%; overflow:visible }
+.seriesPoint { pointer-events:none; position:absolute; width:9px; height:9px; background:var(--card); border:2px solid currentColor; border-radius:50%; transform:translate(-50%,-50%) }
+#interestValue { color:var(--text); font-weight:550 }
+.videoNote { margin:4px 0 var(--s3) }
+.keywordRail .row { gap:8px }
+.keywordRail .thumb::after { content:''; position:absolute; width:40px; height:40px; border-radius:50%; background:#0d1016d9 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22'%3E%3Cpath fill='%23fff' d='M6 3L19 11L6 19Z'/%3E%3C/svg%3E") no-repeat center; opacity:0; transition:opacity .14s }
+.keywordRail .thumb:is(:focus-visible,:hover)::after { opacity:1 }
+#results:not(:empty) { margin-top:4px }
+#modal:has(.watchPlayer,#countTable,#videoSources) { width:min(940px,95vw) }
+.watchPlayer { width:100%; aspect-ratio:16/9; border:0; background:#080808; border-radius:var(--r-lg) }
+#countRows { max-height:53vh; overflow:auto }
+.insightTabs { margin-bottom:var(--s4) }
+.statsGrid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr)); gap:var(--s3) }
+.growthConnect { padding:var(--s4); border-radius:var(--r-lg); background:var(--card); border:1px solid var(--line) }
+.growthConnect h3 { color:var(--text); margin-bottom:2px }
+.growthConnect p { line-height:1.5 }
+.growthConnect .fill { min-width:min(100%,300px) }
+#growth .channelLink { max-width:440px; line-height:1.45 }
+#growth .channelThumb { width:88px }
+.trafficGrid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--s4); align-items:start }
+.sourceRow { display:grid; align-items:center; grid-template-columns:minmax(0,1.7fr) minmax(40px, .9fr) minmax(35px,auto); gap:var(--s3); padding:7px 0; border-bottom:1px solid var(--line); font-size:13px }
+.sourceRow b { text-align:right; font-variant-numeric:tabular-nums }
+.sourceRow button { overflow-wrap:anywhere; justify-content:flex-start; text-align:left }
+.sourceRow span { overflow-wrap:anywhere }
+@media(max-width:850px){
+  .trafficGrid { grid-template-columns:minmax(0,1fr) }
+  .statsGrid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px }
+}
+@media(max-width:600px){
+  .periods { gap:4px }
+  .periods button { font-size:11px; line-height:1.45 }
+  .periods b { font-size:12px }
+  .demand .tabs button, .keywordRail .tabs button { font-size:11px; padding:8px }
+  #interest small, .demandNote small { font-size:11px }
+  .series { height:84px }
+  #page .statsGrid .panel { padding:var(--s3) }
+  .statsGrid .row { gap:6px; font-size:12px }
+  .statsGrid h2 { font-size:18px }
+  .keywordRail .actions { gap:6px }
+  .keywordRail .select select { max-width:130px }
+  .demand .actions { gap:4px }
+  .demand .actions .icon { width:24px }
+}
+.shortStart { display:flex; gap:var(--s3); align-items:center; background:var(--bg); border-radius:var(--r-lg); padding:var(--s4); }
+.shortStart p,.clipRow p { margin-top:2px; font-size:13px; }
+.clipSource,.clipRow { display:grid; gap:var(--s3); align-items:center; grid-template-columns:132px minmax(0,1fr) auto; padding:var(--s3) 0 }
+.clipSource+.clipSource,.clipRow+.clipRow,.sourceChoices label+label { border-top:1px solid var(--line) }
+.clipSource img,.sourceChoices img { width:100%; aspect-ratio:16/9; object-fit:cover; border-radius:var(--r) }
+.clipSource h3,.sourceChoices span,.keywordHints button,dialog summary { overflow-wrap:anywhere }
+.sourceChoices { max-height:55vh; overflow:auto; margin-bottom:var(--s3) }
+.sourceChoices label { display:grid; grid-template-columns:20px 80px 1fr; align-items:center; gap:10px; padding:var(--s2) 4px; cursor:pointer }
+.sourceChoices small { display:block; margin-top:2px }
+#clipResults>.split { margin:var(--s2) 0 var(--s3) }
+.clipRow { grid-template-columns:22px 64px minmax(0,1fr) auto }
+.clipRow img { width:100%; border-radius:var(--r); aspect-ratio:9/16; object-fit:cover }
+.clipEditor { display:grid; grid-template-columns:minmax(160px,1fr) minmax(0,1.6fr); gap:var(--s4) }
+.clipEditor video { width:100%; aspect-ratio:9/16; background:black; border-radius:var(--r) }
+#modal:has(.clipEditor) { width:min(850px,96vw) }
+dialog summary { cursor:pointer; padding:6px 0 }
+dialog details p { font-size:13px; margin-block:8px }
+#clipSources .tag { text-align:left }
+#clipProgress { background:var(--soft); border-radius:var(--r); padding:var(--s3) }
+@media(max-width:760px) {
+  .clipSource { grid-template-columns:68px minmax(0,1fr) 30px; align-items:start; gap:8px }
+  .clipSource .keywordHints { gap:5px }
+  .clipRow { grid-template-columns:18px 62px minmax(0,1fr); gap:10px }
+  .clipRow .actions { grid-column:1/-1 }
+  .clipEditor { grid-template-columns:minmax(0,1fr) }
+  .clipEditor video { width:auto; max-width:100%; max-height:38vh; margin:auto }
+  .shortStart { align-items:flex-start; padding:var(--s3) }
+  .shortStart .startIcon { display:none }
+}
+.keywordHints { min-height:32px; flex-wrap:nowrap; overflow-x:auto; scrollbar-width:thin; }
+.keywordHints > * { flex:none; white-space:nowrap }
+.keywordHints .tag { max-width:220px; overflow:hidden; text-overflow:ellipsis }
+/* Clip rows: source on one line, tags kept to one muted line. */
+.clipRow .pickCopy p { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:1; overflow:hidden; margin-top:2px }
+.clipRow .pickCopy p + p { color:var(--muted); font-size:12px }
+.clipRow .pickCopy h3 { margin:4px 0 0 }
+.clipRow { padding:10px 0 }
+
+.trackSettings { display:flex; flex-wrap:wrap; align-items:center; gap:12px; background:var(--soft); border-radius:var(--r-lg); padding:12px 16px }
+.trackSettings .fill { flex:1 1 230px }
+.trackSettings p { margin:2px 0 0; font-size:12.5px }
+.trackSettings .tabs { background:var(--card); border:1px solid var(--line); border-radius:var(--r); padding:3px; gap:3px }
+.trackSettings .tabs button { background:transparent }
+.trackSettings .tabs .active { background:var(--text); color:var(--card) }
+.trackSymbol { display:grid; place-items:center; padding:9px; color:var(--red); background:var(--pink); border-radius:50% }
+.trackingNote { display:flex; align-items:center; gap:5px; color:var(--green); margin-top:4px }
+.trackingNote .i { width:14px; height:14px }
+.focusOptions { gap:8px; font-size:12px }
+#modal:has(#subjectPicker) { width:min(800px,96vw) }
+#subjectPicker input { width:100%; padding:0; height:24px; accent-color:var(--red); cursor:pointer }
+#subjectPicker output { font-variant-numeric:tabular-nums; color:var(--red) }
+.subjectImage { display:block; position:relative; width:fit-content; max-width:100%; height:auto; padding:0; border:0; margin:auto; cursor:crosshair; overflow:hidden; border-radius:var(--r); line-height:0 }
+.subjectImage img { display:block; width:auto; max-width:100%; max-height:46dvh; pointer-events:none }
+.subjectImage span { position:absolute; width:44px; height:44px; border:2px solid white; box-shadow:0 0 0 1px #0009; background:rgba(255,40,70,.14); border-radius:8px; transform:translate(-50%,-50%); pointer-events:none }
+.subjectImage span:after { content:''; position:absolute; inset:calc(50% - 4px); background:var(--red); border:1px solid white; border-radius:50% }
+@media(max-width:540px) { .trackSettings { gap:9px; padding:12px } .trackSymbol { display:none } .trackSettings .tabs { width:100% } .trackSettings .tabs button { flex:1 } }
+
+.feedTools { display:inline-flex; align-items:center; gap:2px; flex:none }
+.feedTools[hidden] { display:none }
+.feedTools button { height:27px; color:var(--sub); border-radius:var(--r-sm); font-size:12px; font-weight:550; padding:0 8px; background:var(--soft) }
+.feedTools button:hover { background:var(--hover); color:var(--text) }
+.feedTools [aria-pressed=true] { background:var(--pink); color:var(--red) }
+.feedTools .icon { width:27px; padding:0 }
+.feedTools .icon svg { height:15px; width:15px }
+.feedTools .previous svg { transform:rotate(180deg) }
+.feedViewport { overflow-y:auto; scrollbar-width:thin; scrollbar-color:var(--line) transparent; scroll-padding-block:6px; min-width:0 }
+.feedViewport:focus-visible { outline:2px solid var(--red); outline-offset:-2px }
+.liveRows.feedViewport { flex:1 0 260px; max-height:285px }
+.liveRows.feedViewport .trendrow { flex:none }
+.liveKeyList.feedViewport { max-height:clamp(320px,57dvh,780px); grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr)); padding-right:5px }
+#hot>.tablewrap.feedViewport { max-height:clamp(320px,61dvh,840px) }
+@media(min-width:761px) { #hot .feedViewport thead { position:sticky; top:0; z-index:1; background:var(--card) } }
+#page[data-screen=dashboard] #hot.feedViewport { flex:1 0 310px; contain:size }
+.liveHead .row { flex-wrap:wrap }
+.liveHead .fresh { font-size:11.5px }
+@media(max-width:520px) {
+  .liveKeys .tabs { flex-wrap:wrap }
+  .liveKeys .tabs button { font-size:12px; padding:6px 8px }
+  .liveKeyList .keyTerm small { max-width:100% }
+  .liveKeys .row { flex-wrap:wrap; min-width:0 }
+  .liveKeys .sub { overflow-wrap:anywhere }
+  .liveRows.feedViewport { padding-inline:10px }
+}
+
+.trending .boxhead:has(.feedTools) { flex-wrap:wrap; padding-block:8px; gap:6px }
+.trending .boxhead .feedTools { margin-left:auto }
+.clipSource > .i { place-self:center; color:var(--sub); width:32px; height:32px }
+
+.subjectImage .cropGuide { position:absolute; border:1px solid #ffffffd9; box-shadow:0 0 0 9999px #0008; pointer-events:none }
+
+.pipelineGrid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:var(--s3) }
+.pipeline { align-content:start; gap:10px; overflow-wrap:anywhere }
+.pipeline .i { color:var(--red) }
+.pipeline progress, #clipProgress progress { width:100% }
+.pipeline p, #clipProgress p { color:var(--text); font-size:13px; overflow-wrap:anywhere }
+.clipRow .actions { max-width:440px; flex-wrap:wrap; justify-content:flex-end }
+@media(max-width:1100px) {
+  .pipelineGrid { grid-template-columns:1fr }
+  .clipRow .actions { grid-column:1/-1; max-width:none; justify-content:flex-start }
+}
+
+/* Keep portrait artwork vertical in the library, details and source picker. */
+.video[data-format="short"] .thumb,
+.clipSource img[data-format="short"],
+.sourceChoices img[data-format="short"],
+dialog .hero[data-format="short"] { aspect-ratio:9/16 }
+.video[data-format] .thumb img { position:absolute; inset:0 }
+.video[data-format="video"] .thumb { aspect-ratio:16/9 }
+dialog .hero[data-format] { display:block; margin-inline:auto; max-height:none; width:min(100%,80vh); aspect-ratio:16/9 }
+dialog .hero[data-format="short"] { width:min(100%,29vh); aspect-ratio:9/16 }
+.clipSource img[data-format="short"],.sourceChoices img[data-format="short"] { width:55%; justify-self:center }
+.videos:has(> .video[data-format="short"]):not(:has(> .video[data-format="video"])) {
+  grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr));
+}
+@media(max-width:520px) {
+  .videos:has(> .video[data-format="short"]):not(:has(> .video[data-format="video"])) {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+/* YouTube source selection and clip output */
+.sourceBrowser { min-width:0; gap:var(--s3) }
+.sourceBrowser .row, .sourceBrowser .actions { flex-wrap:wrap }
+.sourceMark { display:grid; place-items:center; width:30px; height:30px; border-radius:10px; color:var(--red); background:var(--pink) }
+.sourceTopics { display:flex; align-items:center; min-width:0; gap:7px; overflow:auto; scrollbar-width:thin; padding-bottom:4px }
+.sourceTopics>* { flex:none; white-space:nowrap }
+.sourceTopics .tag { max-width:230px; display:block; overflow:hidden; text-overflow:ellipsis }
+.sourceCards { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px }
+.sourceCard { display:flex; flex-direction:column; gap:3px; min-width:0 }
+.sourceCard .thumb { position:relative; padding:0; aspect-ratio:16/9; margin-bottom:5px }
+.sourceCard .thumb img { position:absolute; inset:0 }
+.sourcePlus { display:grid; place-items:center; position:absolute; top:7px; right:7px; width:26px; height:26px; border-radius:50%; background:#101114de; color:#fff }
+.sourceCard .thumb:hover .sourcePlus { background:var(--red) }
+.sourceCard h3 { font-size:14px; line-height:1.35; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; overflow-wrap:anywhere; min-height:2.7em }
+.sourceCard small { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:12px }
+.sourceCard .text { padding:0; min-height:28px; font-size:13px }
+.sourceWatch { font-size:12px; display:inline-flex; gap:4px; color:var(--sub); align-items:center }
+.sourceWatch:hover { color:var(--text) }
+.sourceWatch .i { width:13px; height:13px }
+.sourceEmpty { padding:18px 0 }
+.sourceFooter { margin-top:10px; padding-top:10px; border-top:1px solid var(--line) }
+.sourceFooter button { font-size:12px; min-height:30px }
+.panel.outputSettings { display:flex; align-items:center; gap:16px; flex-wrap:wrap; padding:12px 16px }
+.outputSettings label { display:flex; align-items:center; gap:10px; flex-direction:row }
+.outputSettings select { width:auto }
+.outputSettings strong { font-size:14px; font-variant-numeric:tabular-nums; margin-left:auto }
+.outputModes { display:flex; gap:8px; flex-wrap:wrap }
+.outputModes button { border:1px solid var(--line); background:var(--soft); padding:12px 16px; border-radius:var(--r); font-size:14px }
+.outputModes button[aria-pressed=true] { color:var(--red); background:var(--pink); border-color:var(--red) }
+.shape { display:block; border:2px solid currentColor; border-radius:3px; width:24px; height:15px }
+.shape.short { width:14px; height:24px }
+.clipRow[data-format="video"] img, .clipEditor[data-format="video"] video { aspect-ratio:16/9 }
+.clipEditor[data-format="video"] { grid-template-columns:1fr }
+.clipEditor[data-format="video"] video { max-height:42vh; object-fit:contain }
+#modal:has(#batchEditor) { width:min(780px,96vw) }
+#batchEditor { gap:14px; min-width:0 }
+#batchEditor summary { cursor:pointer; color:var(--text); font-weight:550; font-size:14px }
+#batchEditor details[open] summary { margin-bottom:10px }
+.batchLibrary { max-height:230px; overflow:auto; margin-bottom:10px }
+.batchLibrary label { padding:10px 0; border-bottom:1px solid var(--line); cursor:pointer; overflow-wrap:anywhere }
+.batchLibrary small { display:block; margin-top:3px }
+#batchRows { display:grid; gap:10px }
+.batchItem { background:var(--soft); padding:14px; border-radius:12px; border:1px solid var(--line); min-width:0 }
+.batchMain { display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center; gap:12px }
+.batchMain b { font-size:13px; font-variant-numeric:tabular-nums }
+.batchMain .tight { display:grid; grid-template-columns:minmax(0,1fr) minmax(135px,30%); gap:8px }
+.batchMain .actions { gap:2px }
+.batchItem details { margin-top:11px }
+.batchItem label { margin-top:9px }
+@media(max-width:740px) {
+ .sourceCards { grid-template-columns:repeat(2,minmax(0,1fr)) }
+ .outputSettings strong { margin-left:0 }
+}
+@media(max-width:650px) {
+ .sourceBrowser .tabs { min-width:0; flex-wrap:wrap }
+ .sourceBrowser .tabs button { padding-inline:8px; font-size:12px }
+ .sourceBrowser .actions { max-width:100% }
+ .sourceBrowser .select { max-width:100% }
+ .outputModes button { padding:9px; font-size:13px }
+ .batchMain .tight { grid-template-columns:1fr }
+ .batchMain { grid-template-columns:auto minmax(0,1fr) }
+ .batchMain .actions { grid-column:2; justify-content:flex-start }
+ #batchEditor .cols { grid-template-columns:1fr }
+}
+
+.sourceBrowser .autoButton { font-size:12px }
+.sourceBrowser #sourceSearch { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:8px }
+.sourceBrowser #sourceSearch > * { min-width:0 }
+@media (max-width:650px) {
+ .panel.outputSettings { gap:10px }
+ .outputSettings label { gap:5px; font-size:12px }
+ .outputSettings label select { font-size:12px; padding-inline:7px }
+ .outputSettings strong { font-size:12px }
+ .sourceBrowser .sourceTopics { padding-bottom:8px }
+ .sourceBrowser .tabs button { min-width:0; padding-inline:7px }
+ .sourceBrowser .autoButton { padding-inline:4px }
+ .sourceBrowser #sourceTime { font-size:11px }
+}
+
+.transferList {max-height: 320px;overflow: auto;margin-top: 12px}
+.transferResult {display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line);font-size:13px}
+.transferResult small {display:block;overflow-wrap:anywhere;margin-top:4px}
+.transferResult b {overflow-wrap:anywhere}
+#archiveResults[hidden],#uploadResults[hidden] {display:none}
+#uploadResults:not([hidden]) {margin-bottom:16px}
+#archiveResults summary,#uploadResults summary {cursor:pointer;font-weight:600}
+@media(max-width:600px) {
+  .transferResult {grid-template-columns:minmax(0,1fr) auto;gap:6px}
+  .transferResult>span:first-child {display:none}
+  .transferResult>div {grid-column:1/-1}
+}
+
+.batchIndex {display:flex;align-items:center;gap:10px}
+.batchIndex img {width:62px;height:42px;border-radius:6px;object-fit:contain;background:#0d0e10}
+@media(max-width:600px) {.batchIndex img {display:none}}
+.discoveryFilters {display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px}
+.discoveryFilters small {display:block;margin-top:4px;color:var(--sub)}
+.discoveryFilters .select {max-width:235px;min-width:0}
+#marketFilters+.discoveryPair,#marketFilters+.liveKeys {margin-top:14px}
+@media(max-width:620px) {
+ .discoveryFilters .actions {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;width:100%}
+ .discoveryFilters .select select {width:100%;min-width:0;text-overflow:ellipsis}
+}
+#channelMonitor {margin:0 0 20px;gap:14px}
+#channelMonitor h2 {margin-bottom:5px}
+.monitorDot {display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green);margin-right:6px}
+.monitorDot.paused {background:var(--sub)}
+.monitorStats {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--soft);border-radius:14px;padding:16px 0}
+.monitorStats>div {padding:0 20px}
+.monitorStats>div+div {border-left:1px solid var(--line)}
+.monitorStats strong {font-size:clamp(17px,2vw,26px);display:inline-block;margin-top:6px;overflow-wrap:anywhere}
+.readingDelta {margin-left:8px;font-size:12px;color:var(--sub)}
+.monitorList {max-height:370px;overflow:auto;scrollbar-width:thin;display:grid;gap:10px}
+.monitorRow {display:grid;grid-template-columns:86px minmax(0,1fr) auto;gap:14px;align-items:center;font-size:14px;min-width:0}
+.monitorRow img {width:86px;height:49px;object-fit:cover;border-radius:7px}
+.monitorRow b {overflow-wrap:anywhere}
+.monitorRow small {display:block;margin-top:5px}
+@media(max-width:980px){.monitorRow {grid-template-columns:72px minmax(0,1fr)}.monitorRow img {width:72px}.monitorRow .actions {grid-column:1/-1;justify-content:flex-start}.monitorStats>div {padding:0 9px}.monitorStats small {font-size:11px}.monitorStats .i {display:none}}
+#trackPlayback:not([hidden]) {display:block;width:100%;max-height:40dvh;background:#090a0c;border-radius:var(--r)}
+#subjectPicker:has(#trackPlayback:not([hidden])) .subjectImage img {max-height:23dvh}
