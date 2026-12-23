@@ -265,7 +265,7 @@ actions.account = () =>
       'settings',
       'Settings',
       'settings',
-      auth.has_token ? 'YouTube login saved' : 'Configure YouTube access',
+      auth.has_token ? 'YouTube login saved' : auth.has_api_key ? 'YouTube API key saved' : 'Configure YouTube access',
     ) + choice('go', 'activity', 'Activity', 'activity', statusData.status_text || 'Ready'),
   );
 actions.search = () => {

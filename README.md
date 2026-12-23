@@ -65,9 +65,38 @@ Your browser opens the dashboard at http://127.0.0.1:5000. If it doesn't, open t
 
 You can already use **Trend explorer** and **Keywords** now, without connecting a channel.
 
+### Just want trending videos? Use a free API key (optional, about 2 minutes)
+
+Google Trends and keyword suggestions are public, so they work right away. **YouTube videos are different:** YouTube only shares trending videos, search results and view counts through its official *YouTube Data API*, and Google requires every app to identify itself to count a free daily limit. You can do that in one of two ways:
+
+| | Free API key | YouTube login (Step 5) |
+| --- | --- | --- |
+| Trending videos, video search, view counts | ✅ | ✅ |
+| Upload and schedule videos | ❌ | ✅ |
+| Your own channel's stats and Analytics | ❌ | ✅ |
+| Gives access to your channel | No, public data only | Yes |
+
+If you only want to research videos, the API key is the quickest:
+
+1. Open [Google Cloud Console](https://console.cloud.google.com/) and create a project (top bar → project selector → **New project** → **Create**), or pick an existing one.
+2. Open [YouTube Data API v3](https://console.cloud.google.com/apis/library/youtube.googleapis.com) and click **Enable**.
+3. Open [Credentials](https://console.cloud.google.com/apis/credentials) → **Create credentials** → **API key**. Copy the key (it starts with `AIza`).
+4. Recommended: click the new key → **API restrictions** → **Restrict key** → tick **YouTube Data API v3** → **Save**. Now the key can only read YouTube data.
+5. In the TubeScope folder, create your settings file and open it:
+
+   ```sh
+   cp tubescope.config.example.json tubescope.config.json
+   nano tubescope.config.json
+   ```
+
+   Paste your key between the quotes after `"youtube_api_key"`, so the line looks like `"youtube_api_key": "AIza...your key...",`. In nano, save with **Ctrl + O**, **Enter**, then exit with **Ctrl + X**.
+6. Restart TubeScope: press **Ctrl + C** in its terminal, then run `./TubeScope.sh` again. **Settings** now shows **API key saved**, and trending videos load.
+
+The free limit is 10,000 units a day. Loading a trending chart costs about 1 unit; each video search costs about 100, so roughly 100 searches a day. `tubescope.config.json` is never added to Git. Keep the key private, because anyone with it can use up your daily limit.
+
 ### Step 5. Connect your YouTube channel (one time, about 10 minutes)
 
-Uploading, YouTube charts, channel stats and Analytics need your permission from Google. You make a free "key" for TubeScope in Google Cloud, then sign in once.
+Uploading, your channel's stats and Analytics need your permission from Google (this also makes trending videos work, so you don't need the API key above). You make a free "key" for TubeScope in Google Cloud, then sign in once.
 
 **A. Create your Google key file**
 
@@ -124,20 +153,21 @@ venv/bin/python -m pip install -r requirements.txt
 | `./TubeScope.sh` says to set up Python first | Run Step 3 again inside the TubeScope folder. |
 | `Permission denied` when starting | Run `chmod +x TubeScope.sh`, then try again. |
 | Page doesn't open | Make sure the terminal is still running, then open http://127.0.0.1:5000. |
+| Live discovery says "YouTube needs access" | Add a free API key (see *Just want trending videos?* above) or connect your channel in Step 5. |
 | Google says "access denied" | Add your email under **Audience → Test users** in the same Google Cloud project (Step 5 A-5). |
 | Downloads fail | Check that `node --version` shows 20 or newer (if not, install it from [nodejs.org](https://nodejs.org/)). Then update the downloader with `venv/bin/python -m pip install -U yt-dlp`. |
 | Shorts or uploads fail to convert | Check that `ffmpeg -version` works. |
 
 ### Keep your account safe
 
-Your Google key and logins are saved in `client_secret.json`, `token.json` and the `.upload-accounts/` folder inside TubeScope. Never share these files, post them online or add them to Git. TubeScope's `.gitignore` already keeps them out. To disconnect, use **Settings → Switch channel → Clear saved login**, and remove access at [Google Account connections](https://myaccount.google.com/connections).
+Your Google key and logins are saved in `client_secret.json`, `token.json` and the `.upload-accounts/` folder inside TubeScope, and your API key in `tubescope.config.json`. Never share these files, post them online or add them to Git. TubeScope's `.gitignore` already keeps them out. To disconnect, use **Settings → Switch channel → Clear saved login**, and remove access at [Google Account connections](https://myaccount.google.com/connections).
 
 ### Automatic uploads (optional, advanced)
 
 **Recommendations → Auto upload** and ROI auto-publishing post Creative Commons videos to one channel you choose. They are off until you configure them:
 
 1. Connect the destination under **Settings → Additional upload channels**.
-2. Copy `tubescope.config.example.json` to `tubescope.config.json` and fill in that channel's ID (starts with `UC`, shown in YouTube Studio → Settings → Channel → Advanced settings) and a short brand name. The name is added to titles and tags.
+2. In `tubescope.config.json` (copy it from `tubescope.config.example.json` if you haven't yet), fill in `auto_upload_channel` with that channel's ID (starts with `UC`, shown in YouTube Studio → Settings → Channel → Advanced settings) and a short brand name. The name is added to titles and tags.
 3. Restart TubeScope.
 
 Even with a Creative Commons license, YouTube can demonetize or strike channels that mostly re-upload other people's videos. Read its [reused content policy](https://support.google.com/youtube/answer/1311392) first.
@@ -266,7 +296,7 @@ The local OpenCV engine samples eight frames per second. It compensates for came
 - The dashboard initially reads `~/YouTube_Backups`. To choose another root, use **Video library → Load folder**. Each video needs its own subfolder. Permanent deletion skips the system Trash after confirmation. TubeScope protects folders with multiple original videos, unrecognized files, symlinks or nested directories. The compact archive retains the metrics used by the dashboard even if full YouTube JSON is disabled.
 - The chart groups recorded lifetime totals by publication date. Archive counts reflect the time each video was saved. Missing metrics are excluded from totals. Dashboard multiples use the median of the displayed selection.
 - Use **Settings** to verify your saved Google login or supply a Google desktop OAuth client with YouTube Data API v3 enabled. Choose *My YouTube channel* on the dashboard for up to 30 recent uploads. *Switch channel* removes the saved token locally.
-- The YouTube tab uses [popular music, movie and gaming charts](https://developers.google.com/youtube/data/guides/implementation/videos#retrieve_the_most_popular_videos). Topic search checks up to 25 highly viewed matches published in the last week. Average views per hour divides recorded views by time since publication, with a minimum of one hour. Public requests can also use a server-side `YOUTUBE_API_KEY`. These requests consume API quota.
+- The YouTube tab uses [popular music, movie and gaming charts](https://developers.google.com/youtube/data/guides/implementation/videos#retrieve_the_most_popular_videos). Topic search checks up to 25 highly viewed matches published in the last week. Average views per hour divides recorded views by time since publication, with a minimum of one hour. Public requests can also use a YouTube API key from `tubescope.config.json` or the `YOUTUBE_API_KEY` environment variable (see *Just want trending videos?*). These requests consume API quota.
 - **Upload & schedule** accepts a video folder or library selection. Review each upload before confirming. Scheduling makes the upload private until its public release. Batch order follows selection order. The browser converts local dates to UTC. Check **Activity** for results and keep the app running until uploads finish.
 
 ## Checks

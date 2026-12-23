@@ -35,6 +35,31 @@ class ResearchTests(unittest.TestCase):
         local_state.start()
         self.addCleanup(local_state.stop)
 
+    def test_api_key_from_config_or_environment(self):
+        with patch.dict(studio.CONFIG, youtube_api_key=' AIzaFromFile '), patch.dict('os.environ', {}, clear=False):
+            os.environ.pop('YOUTUBE_API_KEY', None)
+            self.assertEqual(studio.youtube_api_key(), 'AIzaFromFile')
+            with patch.dict('os.environ', YOUTUBE_API_KEY='AIzaFromEnv'):
+                self.assertEqual(studio.youtube_api_key(), 'AIzaFromEnv')
+            with patch.dict('os.environ', YOUTUBE_API_KEY=''):
+                self.assertEqual(studio.youtube_api_key(), '')
+
+    def test_trending_without_login_uses_api_key(self):
+        missing = str(self.root / 'no-token.json')
+        with patch.object(studio, 'TOKEN_PATH', missing), patch.object(studio, 'GOOGLE_API_AVAILABLE', True), \
+                patch.dict('os.environ', YOUTUBE_API_KEY=''):
+            response = self.client.get('/api/youtube?geo=IN&q=')
+            self.assertEqual(response.status_code, 401)
+            self.assertIn('API key', response.json['error'])
+            self.assertIn('Connect YouTube in Settings to see your own channel',
+                          self.client.get('/api/youtube?mine=1').json['error'])
+        with patch.object(studio, 'TOKEN_PATH', missing), patch.object(studio, 'GOOGLE_API_AVAILABLE', True), \
+                patch.dict('os.environ', YOUTUBE_API_KEY='AIzaTest'), patch.object(studio, 'build') as build:
+            build.return_value.videos.return_value.list.return_value.execute.return_value = {'items': []}
+            self.client.get('/api/youtube?geo=IN&q=')
+            self.assertEqual(build.call_args.kwargs.get('developerKey'), 'AIzaTest')
+            self.assertTrue(self.client.get('/api/overview').json['has_api_key'])
+
     def test_connect_without_key_file_explains_next_step(self):
         with patch.object(studio, 'TOKEN_PATH', str(self.root / 'no-token.json')), \
                 patch.object(studio, 'CLIENT_SECRETS_PATH', str(self.root / 'no-client.json')), \

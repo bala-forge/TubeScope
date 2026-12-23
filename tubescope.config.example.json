@@ -1,6 +1,7 @@
 {
+  "youtube_api_key": "",
   "auto_upload_channel": {
-    "id": "UCxxxxxxxxxxxxxxxxxxxxxx",
-    "name": "YourChannelName"
+    "id": "",
+    "name": ""
   }
 }

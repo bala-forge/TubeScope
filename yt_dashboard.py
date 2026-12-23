@@ -92,7 +92,20 @@ def auto_upload_channel(config):
     return key, name.strip()[:40]
 
 
-AUTO_CHANNEL_ID, AUTO_CHANNEL_NAME = auto_upload_channel(load_config())
+CONFIG = load_config()
+AUTO_CHANNEL_ID, AUTO_CHANNEL_NAME = auto_upload_channel(CONFIG)
+
+
+def youtube_api_key():
+    """A YouTube Data API key for public videos, or ''.
+
+    The YOUTUBE_API_KEY environment variable wins when set; otherwise
+    youtube_api_key from tubescope.config.json. It reads public data only.
+    """
+    if "YOUTUBE_API_KEY" in os.environ:
+        return os.environ["YOUTUBE_API_KEY"].strip()
+    key = CONFIG.get("youtube_api_key")
+    return key.strip() if isinstance(key, str) else ""
 
 MANAGE_SCOPE = 'https://www.googleapis.com/auth/youtube.force-ssl'
 ANALYTICS_SCOPE = "https://www.googleapis.com/auth/yt-analytics.readonly"
@@ -904,6 +917,7 @@ def api_overview():
         "has_secrets": os.path.isfile(CLIENT_SECRETS_PATH),
         "analytics": has_analytics(),
         "has_token": os.path.isfile(TOKEN_PATH),
+        "has_api_key": bool(youtube_api_key()),
     })
 
 
@@ -1568,7 +1582,7 @@ monitor=channel.Monitor(lambda:channel.read_channel(get_youtube_service(interact
 
 
 def roi_service():
-    key=os.environ.get('YOUTUBE_API_KEY')
+    key=youtube_api_key()
     if key:
         return build('youtube','v3',developerKey=key)
     return get_youtube_service(interactive=False)
@@ -1910,7 +1924,7 @@ def youtube_research():
         return jsonify(error="Invalid page. Refresh the video list."),400
     paging = {"pageToken":token} if token else {}
     next_token = None
-    key = os.getenv("YOUTUBE_API_KEY")
+    key = youtube_api_key()
     geo = region()
     days = request.args.get("days", 7, type=int)
     window = request.args.get("window")
@@ -1921,7 +1935,10 @@ def youtube_research():
         return jsonify(error="Select a one, seven or thirty day search."), 400
     account = None
     if not GOOGLE_API_AVAILABLE or (not os.path.exists(TOKEN_PATH) and (mine or not key)):
-        return jsonify(error="Connect YouTube in Settings first."), 401
+        if mine:
+            return jsonify(error="Connect YouTube in Settings to see your own channel."), 401
+        return jsonify(error="YouTube needs access. Add a free YouTube API key to tubescope.config.json "
+                             "(README: Just want trending videos?) or click Connect YouTube in Settings."), 401
     try:
         yt = (get_youtube_service(interactive=False) if mine or not key
               else build("youtube", "v3", developerKey=key))

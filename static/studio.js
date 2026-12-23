@@ -491,8 +491,9 @@ screens.settings = async () => {
   }
   if (!el.isConnected) return;
   loadDestinations().catch(fail);
-  el.innerHTML = `<div class="panel stack"><div class="split wrap"><h2>YouTube account</h2><span class="pill neutral">${auth.has_token ? 'Login saved' : 'Not connected'}</span></div>
-  <p>Connect a YouTube channel for current upload statistics, popular videos and publishing. Google Trends and autocomplete work without sign-in.</p>
+  el.innerHTML = `<div class="panel stack"><div class="split wrap"><h2>YouTube account</h2><span class="pill neutral">${auth.has_token ? 'Login saved' : auth.has_api_key ? 'API key saved' : 'Not connected'}</span></div>
+  <p>Connect a YouTube channel to upload, see your channel stats and use Analytics. For trending videos and video search only, a free YouTube API key is enough: put it in <code>tubescope.config.json</code> and restart (see README). Google Trends and keyword suggestions work without either.</p>
+  ${!auth.has_token && auth.has_api_key ? '<small>YouTube API key saved · Trending videos and search work. Connect YouTube only when you want to upload.</small>' : ''}
   <div class="actions">${button('connect', auth.has_token ? 'Verify channel' : 'Connect YouTube', 'log-in', 'primary')}${auth.has_token ? button('resetLogin', 'Switch channel', 'refresh-cw') : ''}</div><div id="accountResult"></div><h3>Additional upload channels</h3><div id="extraAccounts"></div>
   <label>Desktop OAuth JSON (optional)<input type="file" id="extraClient" accept=".json,application/json"></label>
   <small>Choose a new project’s JSON for this channel, or leave blank to use the main client.</small>${button("addDestination","Add upload channel","plus")}<div id="destinationStatus" role="status" hidden></div><small>Choose another Google or Brand Account. Your main channel stays connected.</small>
