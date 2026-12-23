@@ -2,7 +2,7 @@
 
 **A free YouTube helper that runs on your own computer.** Find what's trending, research keywords, cut vertical Shorts from long videos, and upload or schedule videos to your channel, all from one dashboard in your browser.
 
-![TubeScope live discovery: trending YouTube videos, rising Google topics and live keywords](docs/screenshots/01-live-discovery.png)
+![TubeScope demo: see trending videos, research a keyword, turn a video into Shorts, then upload or schedule](docs/demo.gif)
 
 - Runs only on your computer at `http://127.0.0.1:5000`. Nothing is hosted online.
 - Uses your own Google login. Your passwords and keys never leave your machine except to Google.
