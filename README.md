@@ -1,60 +1,146 @@
 # TubeScope
 
-A local YouTube research, Shorts and upload dashboard. It runs on your own computer at http://127.0.0.1:5000 and talks to YouTube with your own Google credentials. Nothing is hosted for you and no account details leave your machine except to Google.
+**A free YouTube helper that runs on your own computer.** Find what's trending, research keywords, cut vertical Shorts from long videos, and upload or schedule videos to your channel, all from one dashboard in your browser.
 
-## Quick start
+![TubeScope live discovery: trending YouTube videos, rising Google topics and live keywords](docs/screenshots/01-live-discovery.png)
 
-### 1. Install
+- Runs only on your computer at `http://127.0.0.1:5000`. Nothing is hosted online.
+- Uses your own Google login. Your passwords and keys never leave your machine except to Google.
+- No AI service, no subscription. Research works even before you connect a channel.
 
-You need Linux or macOS, Python 3.12, [FFmpeg](https://ffmpeg.org/) (with `ffprobe`) and [Node.js](https://nodejs.org/) or Deno for YouTube downloads.
+## See it in action
+
+These are real screenshots of TubeScope working with live data.
+
+| | |
+| --- | --- |
+| ![Live discovery](docs/screenshots/01-live-discovery.png) **1. Live discovery.** Trending YouTube videos with views per hour, rising Google topics and live keywords for your country, state and language. | ![Trend explorer](docs/screenshots/02-trend-explorer.png) **2. Trend explorer.** Today's Google searches ranked by volume, how recent they are and an opportunity score. Save them or export to CSV. |
+| ![Keywords](docs/screenshots/03-keywords.png) **3. Keywords.** Type a topic to compare Google and YouTube suggestions and see matching videos from the last hour, day, week, month or year. | ![Shorts studio](docs/screenshots/04-shorts-studio.png) **4. Shorts studio.** Pick source videos and TubeScope cuts 9:16 Shorts by scene, tracking the main subject so it stays in frame. |
+| ![Upload and schedule](docs/screenshots/05-upload-schedule.png) **5. Upload & schedule.** Fill in title, description and tags, choose Short or Video, and publish now or at a set time. | ![Settings](docs/screenshots/06-settings-account.png) **6. Settings.** Connect your YouTube channel, add more upload channels and turn on Analytics. |
+
+## Set it up in 6 simple steps
+
+TubeScope is tested on **Ubuntu 24.04 Linux** (it needs Python 3.12 or newer). It should also work on macOS. Windows is not supported.
+
+### Step 1. Install the tools it needs (one time)
+
+Open a terminal and run:
+
+```sh
+sudo apt update
+sudo apt install -y git python3 python3-venv python3-pip ffmpeg nodejs
+```
+
+This installs Git (to download TubeScope), Python 3.12 or newer (to run it), FFmpeg (to cut and convert videos) and Node.js (needed for YouTube downloads).
+
+On macOS with [Homebrew](https://brew.sh): `brew install git python ffmpeg node`.
+
+### Step 2. Download TubeScope
 
 ```sh
 git clone https://github.com/bala-forge/TubeScope.git
 cd TubeScope
+```
+
+No Git? Click the green **Code** button on this page → **Download ZIP**, unzip it, and open a terminal in that folder.
+
+### Step 3. Prepare it (one time, about 2 minutes)
+
+```sh
 python3 -m venv venv
 venv/bin/python -m pip install -r requirements.txt
+```
+
+### Step 4. Start TubeScope
+
+```sh
 ./TubeScope.sh
 ```
 
-The dashboard opens in your browser. Research, trends and keywords work right away without an account.
+Your browser opens the dashboard at http://127.0.0.1:5000. If it doesn't, open that address yourself.
 
-### 2. Add your YouTube account
+- **Keep the terminal window open** while you use TubeScope. Closing it stops the app.
+- To stop TubeScope, click the terminal and press **Ctrl + C**.
+- Next time, you only need Step 4: open a terminal in the TubeScope folder and run `./TubeScope.sh`.
 
-Uploading, channel monitoring and analytics need a free Google Cloud OAuth client. The full step-by-step guide is **[CHANNEL_SETUP.md](CHANNEL_SETUP.md)**. In short:
+You can already use **Trend explorer** and **Keywords** now, without connecting a channel.
 
-1. In [Google Cloud Console](https://console.cloud.google.com/), create a project and enable **YouTube Data API v3** (and optionally **YouTube Analytics API**).
-2. Under **Google Auth Platform → Audience**, keep the app in **Testing** and add your Google account as a **test user**.
-3. Under **Clients**, create an OAuth client of type **Desktop app** and **Download JSON**.
-4. In TubeScope open **Settings → Google desktop OAuth client**, choose that JSON and click **Save client**.
-5. Click **Connect YouTube**, pick your Google account and channel, and allow both YouTube permissions.
-6. Click **Verify channel** and check the name.
+### Step 5. Connect your YouTube channel (one time, about 10 minutes)
 
-To upload to more channels (for example a Brand Account), use **Settings → Additional upload channels → Add upload channel**. Each extra login is saved privately in `.upload-accounts/`. Pick the destination in the upload form.
+Uploading, YouTube charts, channel stats and Analytics need your permission from Google. You make a free "key" for TubeScope in Google Cloud, then sign in once.
 
-Your credentials stay in `client_secret.json`, `token.json` and `.upload-accounts/`. They are listed in `.gitignore`. Never commit or share them.
+**A. Create your Google key file**
 
-### 3. Use it
+1. Open [Google Cloud Console](https://console.cloud.google.com/) and sign in with the Google account that owns your YouTube channel.
+2. At the top, click the project selector → **New project** → give it any name (for example *TubeScope*) → **Create**. Make sure the new project is selected.
+3. Open [YouTube Data API v3](https://console.cloud.google.com/apis/library/youtube.googleapis.com) and click **Enable**.
+   Optional, for channel reports: also enable [YouTube Analytics API](https://console.cloud.google.com/apis/library/youtubeanalytics.googleapis.com).
+4. Open [Google Auth Platform](https://console.cloud.google.com/auth/overview) and click **Get started**. Enter an app name (for example *TubeScope*) and your email, choose **External**, and finish.
+5. Go to **Audience** → **Test users** → **Add users**, and add your own Google email address.
+6. Go to **Clients** → **Create client** → Application type **Desktop app** → **Create** → **Download JSON**. Keep this file private.
 
-| I want to… | Go to |
+**B. Connect it in TubeScope**
+
+1. In TubeScope, open **Settings** (bottom left).
+2. Under **Google desktop OAuth client**, click **Browse**, choose the JSON file you downloaded, and click **Save client**.
+3. At the top of Settings, click **Connect YouTube**. A Google page opens.
+4. Choose your Google account, then your channel. Google may warn that the app isn't verified. That's expected for your own key: click **Continue**. Allow both YouTube permissions.
+5. Back in Settings, click **Verify channel**. Your channel name appears. You're connected.
+
+**Upload to more than one channel?** In Settings → **Additional upload channels**, click **Add upload channel** and sign in to the other channel (for example a Brand Account). Then choose it under **Upload channel** when you upload.
+
+Stuck? The full guide with troubleshooting is in **[CHANNEL_SETUP.md](CHANNEL_SETUP.md)**.
+
+### Step 6. Use it every day
+
+| I want to… | Open | What to do |
+| --- | --- | --- |
+| See what's trending right now | **Live discovery** | Pick your country, state and language. Click a topic to research it. |
+| Find good search keywords | **Keywords** | Type a topic, choose a time period, compare Google and YouTube suggestions. |
+| Make Shorts from a long video | **Shorts studio** | Click **Add** on a video (or **Import videos** from your computer), pick clip length and count, tick the permission box, click **Process Shorts**. Finished clips appear under **Review clips**. |
+| Save videos to my computer | **Download** | Paste a channel, playlist or video link, choose videos, click download. They go to the `YouTube_Backups` folder in your home folder. |
+| Upload or schedule a video | **Upload & schedule** | Choose a video, write title, description and tags, pick visibility and an optional time, click **Review upload**, then confirm. |
+| Watch my channel's numbers | **Channel insights → My channel** | Views, likes and comments refresh every 10 minutes while TubeScope runs. |
+| See progress or errors | **Activity** (bottom bar) | Shows every download, Shorts job and upload. |
+
+**Good habits**
+
+- Upload as **Private** first, check it in YouTube Studio, then make it public.
+- Only download, edit and re-upload videos that you own or have permission to use.
+- Keep the terminal open until **Activity** shows your uploads are finished.
+
+### Update to the newest version
+
+```sh
+cd TubeScope
+git pull
+venv/bin/python -m pip install -r requirements.txt
+```
+
+### Common problems
+
+| Problem | Fix |
 | --- | --- |
-| Find trending topics and keywords | **Live discovery**, **Trend explorer**, **Keywords** |
-| Back up videos from a channel or playlist | **Download** |
-| Cut vertical Shorts from a video | **Shorts studio** |
-| Upload one video or a batch, now or scheduled | **Upload & schedule** |
-| Watch my channel's views and alerts | **Channel insights → My channel** |
-| Track other public channels | **ROI** |
+| `./TubeScope.sh` says to set up Python first | Run Step 3 again inside the TubeScope folder. |
+| `Permission denied` when starting | Run `chmod +x TubeScope.sh`, then try again. |
+| Page doesn't open | Make sure the terminal is still running, then open http://127.0.0.1:5000. |
+| Google says "access denied" | Add your email under **Audience → Test users** in the same Google Cloud project (Step 5 A-5). |
+| Downloads fail | Check that `node --version` shows 20 or newer (if not, install it from [nodejs.org](https://nodejs.org/)). Then update the downloader with `venv/bin/python -m pip install -U yt-dlp`. |
+| Shorts or uploads fail to convert | Check that `ffmpeg -version` works. |
 
-Start every upload as **Private** until you have checked the result in YouTube Studio. Only download, edit and publish videos you own or have permission to reuse.
+### Keep your account safe
 
-### Automatic uploads
+Your Google key and logins are saved in `client_secret.json`, `token.json` and the `.upload-accounts/` folder inside TubeScope. Never share these files, post them online or add them to Git. TubeScope's `.gitignore` already keeps them out. To disconnect, use **Settings → Switch channel → Clear saved login**, and remove access at [Google Account connections](https://myaccount.google.com/connections).
+
+### Automatic uploads (optional, advanced)
 
 **Recommendations → Auto upload** and ROI auto-publishing post Creative Commons videos to one channel you choose. They are off until you configure them:
 
 1. Connect the destination under **Settings → Additional upload channels**.
-2. Copy `tubescope.config.example.json` to `tubescope.config.json` and fill in that channel's ID (starts with `UC`, shown in YouTube Studio → Settings → Channel → Advanced) and a short brand name. The name is added to titles and tags.
+2. Copy `tubescope.config.example.json` to `tubescope.config.json` and fill in that channel's ID (starts with `UC`, shown in YouTube Studio → Settings → Channel → Advanced settings) and a short brand name. The name is added to titles and tags.
 3. Restart TubeScope.
 
-Even with a Creative Commons license, YouTube can demonetize or strike channels that mostly re-upload other people's videos. Review its [reused content policy](https://support.google.com/youtube/answer/1311392) first.
+Even with a Creative Commons license, YouTube can demonetize or strike channels that mostly re-upload other people's videos. Read its [reused content policy](https://support.google.com/youtube/answer/1311392) first.
 
 ## Details
 
