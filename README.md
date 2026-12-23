@@ -291,3 +291,11 @@ To create or change the removal password, run this from the project folder and t
 ```sh
 venv/bin/python -c "import getpass,os;from werkzeug.security import generate_password_hash as h;p='.roi-removal.hash';open(p,'w').write(h(getpass.getpass('Removal password: ')));os.chmod(p,0o600)"
 ```
+
+## License
+
+TubeScope is released under the [MIT License](LICENSE). You may use, copy, change and share it, including commercially, as long as you keep the license notice.
+
+Bundled third-party files keep their own licenses: the Inter font ([SIL Open Font License](static/inter-LICENSE.txt)) and Lucide icons ([ISC License](static/lucide-LICENSE.txt)).
+
+TubeScope is not affiliated with or endorsed by YouTube or Google. You are responsible for following YouTube's Terms of Service and for having the rights to any video you download, edit or upload.

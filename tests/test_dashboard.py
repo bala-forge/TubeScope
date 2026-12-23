@@ -35,6 +35,15 @@ class ResearchTests(unittest.TestCase):
         local_state.start()
         self.addCleanup(local_state.stop)
 
+    def test_connect_without_key_file_explains_next_step(self):
+        with patch.object(studio, 'TOKEN_PATH', str(self.root / 'no-token.json')), \
+                patch.object(studio, 'CLIENT_SECRETS_PATH', str(self.root / 'no-client.json')), \
+                patch.object(studio, 'get_youtube_service') as service:
+            response = self.client.post('/api/connect')
+        self.assertEqual(response.status_code, 400)
+        self.assertIn('Save client', response.json['error'])
+        service.assert_not_called()
+
     @patch('research.get', return_value=FEED.encode())
     def test_feed_cache_and_offline(self, fetch):
         response = self.client.get('/api/trends?geo=IN')

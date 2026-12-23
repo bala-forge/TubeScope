@@ -1499,6 +1499,13 @@ def api_reset_token():
 
 @app.post("/api/connect")
 def connect():
+    if not GOOGLE_API_AVAILABLE:
+        return jsonify(error="Google sign-in packages are missing. Run: venv/bin/python -m pip install -r requirements.txt"), 500
+    if not os.path.exists(TOKEN_PATH) and not os.path.exists(CLIENT_SECRETS_PATH):
+        # A new user must save their own Google key file before Google can open.
+        return jsonify(error="First add your Google key file: under Google desktop OAuth client below, choose the "
+                             "Desktop app JSON you downloaded from Google Cloud and click Save client. "
+                             "Then click Connect YouTube again. See README Step 5."), 400
     try:
         account = get_youtube_service().channels().list(part="snippet", mine=True).execute()
         return jsonify(channel=account["items"][0]["snippet"]["title"])
